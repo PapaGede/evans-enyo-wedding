@@ -28,7 +28,6 @@
   const later = (ms, fn) => setTimeout(fn, ms);
   const open = () => {
     if (opened) return; opened = true;
-    try { sessionStorage.setItem('ee-opened', '1'); } catch (e) {}
     if (!veil) { root.classList.add('is-open'); return; }
     if (reduce) {
       veil.classList.add('s4'); root.classList.add('is-open');
@@ -41,9 +40,10 @@
     later(1640, () => { veil.classList.add('s4'); root.classList.add('is-open'); }); // the envelope falls away
     later(2700, () => veil.classList.add('is-gone'));
   };
-  let seen = false;
-  try { seen = sessionStorage.getItem('ee-opened') === '1'; } catch (e) {}
-  if (!veil || seen) { veil && veil.classList.add('is-gone'); root.classList.add('is-open'); opened = true; }
+  // Every load starts at the sealed envelope, at the top of the page.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (veil) { scrollTo(0, 0); if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+  if (!veil) { root.classList.add('is-open'); opened = true; }
   else {
     document.body.style.overflow = 'hidden';
     const release = () => { document.body.style.overflow = ''; };
@@ -190,6 +190,12 @@
     }
     if (photo && cdSection && !reduce) {
       const r = cdSection.getBoundingClientRect();
+      // the photograph grows from a framed card to the full screen as the section arrives
+      const g = 1 - clamp(r.top / vh, 0, 1);
+      const k = 1 - (1 - g) * (1 - g);
+      cdSection.style.setProperty('--grow-x', ((1 - k) * Math.min(80, innerWidth * 0.06)).toFixed(1) + 'px');
+      cdSection.style.setProperty('--grow-y', ((1 - k) * vh * 0.08).toFixed(1) + 'px');
+      cdSection.style.setProperty('--grow-r', ((1 - k) * 36).toFixed(1) + 'px');
       if (r.bottom > 0 && r.top < vh) {
         const t = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // -0.5 … 0.5
         photo.style.transform = `translate3d(0,${(t * -16).toFixed(2)}%,0)`;

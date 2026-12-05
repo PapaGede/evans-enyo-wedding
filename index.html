@@ -114,7 +114,7 @@
   <section class="journey" id="journey" aria-labelledby="journey-title">
     <div class="container">
       <div class="journey__head">
-        <h2 class="section-title" id="journey-title" data-reveal>Our journey</h2>
+        <h2 class="section-title" id="journey-title" data-reveal data-mask><span class="mask"><span>Our journey</span></span></h2>
         <p class="journey__lede" data-reveal style="--i:1">Every road on this page leads to one morning in February.</p>
       </div>
 
@@ -152,12 +152,12 @@
 
   <!-- 3 · Countdown over one photograph -->
   <section class="countdown" id="countdown" aria-labelledby="countdown-title">
-    <div class="countdown__photo photo" data-slot="countdown" data-alt="One wide photograph of Evans and Enyo together, landscape">
+    <div class="countdown__photo photo" data-grow data-slot="countdown" data-alt="One wide photograph of Evans and Enyo together, landscape">
       <img src="images/countdown.jpg" width="2400" height="1920" alt="A bride and groom walking hand in hand under an arch of trees" loading="lazy" style="object-position: 50% 45%" data-parallax>
     </div>
-    <div class="countdown__scrim" aria-hidden="true"></div>
+    <div class="countdown__scrim" data-grow aria-hidden="true"></div>
     <div class="container countdown__inner">
-      <h2 class="countdown__title" id="countdown-title" data-reveal>Until we say I do</h2>
+      <h2 class="countdown__title" id="countdown-title" data-reveal data-mask><span class="mask"><span>Until we say I do</span></span></h2>
       <div class="clock" data-clock data-target="2027-02-05T12:30:00Z" role="timer" aria-live="off" aria-label="Time left until 12:30 pm on 5 February 2027">
         <div class="clock__unit"><span class="clock__num" data-unit="days">000</span><span class="clock__label">days</span></div>
         <div class="clock__unit"><span class="clock__num" data-unit="hours">00</span><span class="clock__label">hours</span></div>
@@ -171,9 +171,12 @@
   <!-- 4 · RSVP and the church -->
   <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
     <div class="container rsvp__grid">
-      <div class="rsvp__card" data-reveal>
+      <div class="rsvp__card" data-reveal data-from="left">
         <h2 class="section-title" id="rsvp-title">Will you join us?</h2>
-        <p class="rsvp__note">This invitation is for you alone, and our day is for adults only. Thank you for leaving the little ones at home.</p>
+        <div class="rsvp__note">
+          <p>We’re keeping our celebration intimate and <span class="nowrap">adults-only!</span> Your invitation is exclusively for you and does not extend to a <span class="nowrap">plus-one</span> or children.</p>
+          <p>If you have any concerns or require special arrangements, please feel free to contact us directly. Thank you for your understanding!</p>
+        </div>
 
         <form class="form" data-endpoint="https://script.google.com/macros/s/AKfycbyvnqFd_2L5zOL89B8jhM4svAh393q3YPsak6VQhXwl2IEAKUWTz6yhEAfFtmbJkb-l/exec" novalidate>
           <div class="field">
@@ -200,7 +203,7 @@
         </form>
       </div>
 
-      <div class="venue" data-reveal style="--i:1">
+      <div class="venue" data-reveal data-from="right" style="--i:1">
         <div class="venue__map">
           <iframe title="Map showing Action Chapel International, Wonder Cathedral, Adenta" src="https://www.google.com/maps?q=Action+Chapel+International+Wonder+Cathedral,+PR8J%2B3FC,+Adenta&amp;ll=5.7151972,-0.1688511&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
