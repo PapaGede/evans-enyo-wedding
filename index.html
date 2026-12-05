@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evans and Crystal, 5 February 2027</title>
+<meta name="description" content="Evans and Crystal are getting married on Friday 5 February 2027 at Action Chapel International, Accra.">
+<meta name="theme-color" content="#fcf9fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The sealed invitation. Only drawn when scripting runs; opens on a tap, a scroll, a key, or by itself. -->
+<div class="veil" data-veil aria-hidden="true">
+  <div class="veil__flap veil__flap--top"></div>
+  <div class="veil__flap veil__flap--bottom"></div>
+  <button class="seal" type="button" tabindex="-1" data-veil-open>
+    <span class="seal__mark">C<span class="seal__amp">&amp;</span>E</span>
+    <span class="seal__hint">Tap to open</span>
+  </button>
+</div>
+
+<header class="nav" data-nav>
+  <nav class="nav__pill" aria-label="Sections">
+    <a class="nav__mark" href="#top" aria-label="Back to the top">C<span>&amp;</span>E</a>
+    <a class="nav__link" href="#journey">Journey</a>
+    <a class="nav__link" href="#countdown">Countdown</a>
+    <a class="nav__link nav__link--reply" href="#rsvp">RSVP</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1 · Hero: the monogram, the names, the carousel -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <div class="monogram" data-rise style="--i:0">
+          <svg class="monogram__ring" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="75" rx="56" ry="71" pathLength="1"/></svg>
+          <span class="monogram__letters" aria-hidden="true">C<span class="monogram__amp">&amp;</span>E</span>
+        </div>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line" data-rise style="--i:1">Evans</span>
+          <span class="line line--and" data-rise style="--i:2">and Crystal</span>
+        </h1>
+        <p class="hero__lede" data-rise style="--i:3">Are getting married on <span class="nowrap">Friday, 5 February 2027</span>, in Accra.</p>
+        <div class="hero__actions" data-rise style="--i:4">
+          <a class="btn" href="#rsvp">Reply to your invitation</a>
+        </div>
+      </div>
+
+      <figure class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photographs of Evans and Crystal">
+        <div class="carousel__frame" tabindex="0" aria-label="Use the arrow keys to move between photographs">
+          <ul class="carousel__track" data-track>
+            <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 5">
+              <div class="photo" data-slot="carousel-1" data-alt="Evans and Crystal, a favourite portrait of the two of you">
+                <img src="images/carousel-1.jpg" width="1200" height="1500" alt="A bride and groom smiling together, she holds a white bouquet" fetchpriority="high" draggable="false" style="object-position: 50% 30%">
+              </div>
+            </li>
+            <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 5">
+              <div class="photo" data-slot="carousel-2" data-alt="Evans and Crystal in traditional dress, at the engagement">
+                <img src="images/carousel-2.jpg" width="1200" height="1500" alt="A couple laughing in matching purple traditional dress" loading="lazy" draggable="false" style="object-position: 50% 25%">
+              </div>
+            </li>
+            <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 5">
+              <div class="photo" data-slot="carousel-3" data-alt="Evans and Crystal, an outdoor portrait">
+                <img src="images/carousel-3.jpg" width="1200" height="1500" alt="A bride and groom in white standing side by side at an outdoor ceremony" loading="lazy" draggable="false" style="object-position: 50% 35%">
+              </div>
+            </li>
+            <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 5">
+              <div class="photo" data-slot="carousel-4" data-alt="Evans and Crystal, a playful portrait">
+                <img src="images/carousel-4.jpg" width="1200" height="1500" alt="A groom dipping his laughing bride in a lace gown" loading="lazy" draggable="false" style="object-position: 50% 30%">
+              </div>
+            </li>
+            <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 5">
+              <div class="photo" data-slot="carousel-5" data-alt="The engagement ring, Crystal’s hand in Evans’s">
+                <img src="images/carousel-5.jpg" width="1200" height="1500" alt="Two hands held together, an engagement ring on her finger" loading="lazy" draggable="false" style="object-position: 50% 50%">
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="carousel__controls">
+          <button class="iconbtn" type="button" data-prev aria-label="Previous photograph">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="carousel__bars" data-bars aria-hidden="true"></div>
+          <button class="iconbtn" type="button" data-next aria-label="Next photograph">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button class="textbtn" type="button" data-pause>Pause</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 · Journey: one thread, drawn as you scroll -->
+  <section class="journey" id="journey" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="journey__head">
+        <h2 class="section-title" id="journey-title" data-reveal>Our journey</h2>
+        <p class="journey__lede" data-reveal style="--i:1">Every road on this page leads to one morning in February.</p>
+      </div>
+
+      <div class="journey__body" data-thread>
+      <ol class="journey__list">
+        <li class="chapter" data-reveal>
+          <span class="chapter__node" aria-hidden="true"></span>
+          <p class="chapter__when"><span class="fill">Year</span></p>
+          <h3 class="chapter__title">The first hello</h3>
+          <p class="chapter__body"><span class="fill">Where and how Evans and Crystal first met.</span></p>
+        </li>
+        <li class="chapter" data-reveal>
+          <span class="chapter__node" aria-hidden="true"></span>
+          <p class="chapter__when"><span class="fill">Year</span></p>
+          <h3 class="chapter__title">Friends, then more</h3>
+          <p class="chapter__body"><span class="fill">The moment it became more than friendship.</span></p>
+        </li>
+        <li class="chapter" data-reveal>
+          <span class="chapter__node" aria-hidden="true"></span>
+          <p class="chapter__when"><span class="fill">Year</span></p>
+          <h3 class="chapter__title">The question</h3>
+          <p class="chapter__body"><span class="fill">How Evans asked, and what Crystal said.</span></p>
+        </li>
+        <li class="chapter chapter--last" data-reveal>
+          <span class="chapter__node" aria-hidden="true"></span>
+          <p class="chapter__when"><time datetime="2027-02-05">5 February 2027</time></p>
+          <h3 class="chapter__title">Forever begins</h3>
+          <p class="chapter__body">We say our vows at Action Chapel International, with you beside us.</p>
+        </li>
+      </ol>
+      <span class="journey__thread" aria-hidden="true"><span class="journey__ink" data-thread-ink></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Countdown over one photograph -->
+  <section class="countdown" id="countdown" aria-labelledby="countdown-title">
+    <div class="countdown__photo photo" data-slot="countdown" data-alt="One wide photograph of Evans and Crystal together, landscape">
+      <img src="images/countdown.jpg" width="2400" height="1920" alt="A bride and groom walking hand in hand under an arch of trees" loading="lazy" style="object-position: 50% 45%" data-parallax>
+    </div>
+    <div class="countdown__scrim" aria-hidden="true"></div>
+    <div class="container countdown__inner">
+      <h2 class="countdown__title" id="countdown-title" data-reveal>Until we say I do</h2>
+      <div class="clock" data-clock data-target="2027-02-05T00:00:00Z" role="timer" aria-live="off" aria-label="Time left until 5 February 2027">
+        <div class="clock__unit"><span class="clock__num" data-unit="days">000</span><span class="clock__label">days</span></div>
+        <div class="clock__unit"><span class="clock__num" data-unit="hours">00</span><span class="clock__label">hours</span></div>
+        <div class="clock__unit"><span class="clock__num" data-unit="minutes">00</span><span class="clock__label">minutes</span></div>
+        <div class="clock__unit"><span class="clock__num" data-unit="seconds">00</span><span class="clock__label">seconds</span></div>
+      </div>
+      <p class="countdown__date" data-reveal><time datetime="2027-02-05">Friday, 5 February 2027</time></p>
+    </div>
+  </section>
+
+  <!-- 4 · RSVP and the church -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <div class="container rsvp__grid">
+      <div class="rsvp__card" data-reveal>
+        <h2 class="section-title" id="rsvp-title">Will you join us?</h2>
+        <p class="rsvp__note">This invitation is for you alone, and our day is for adults only. Thank you for leaving the little ones at home.</p>
+
+        <form class="form" data-endpoint="" novalidate>
+          <div class="field">
+            <label for="guest-name">Your full name</label>
+            <input id="guest-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <fieldset class="seg">
+            <legend>Will you be there?</legend>
+            <div class="seg__row">
+              <input type="radio" name="attending" id="att-yes" value="yes" required><label for="att-yes">Joyfully, yes</label>
+              <input type="radio" name="attending" id="att-no" value="no"><label for="att-no">Sadly, no</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="guest-phone">Phone number</label>
+            <input id="guest-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="guest-note">A note for the couple</label>
+            <textarea id="guest-note" name="note" rows="3"></textarea>
+          </div>
+          <button class="btn btn--wide" type="submit">Send my reply</button>
+          <p class="form__help" id="form-help" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="venue" data-reveal style="--i:1">
+        <div class="venue__map">
+          <iframe title="Map showing Action Chapel International, Wonder Cathedral, Adenta" src="https://www.google.com/maps?q=Action+Chapel+International+Wonder+Cathedral,+PR8J%2B3FC,+Adenta&amp;ll=5.7151972,-0.1688511&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="venue__text">
+          <h3 class="venue__name">Action Chapel International</h3>
+          <p class="venue__addr">Wonder Cathedral<br>PR8J+3FC, Adenta, Greater Accra</p>
+          <p class="venue__time">Ceremony at <span class="fill">time to be announced</span></p>
+          <a class="btn btn--quiet" href="https://www.google.com/maps/dir//Action+Chapel+International,+Wonder+Cathedral,+PR8J%2B3FC,+Adenta+Municipality/@5.7194361,-0.1401392,8176m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0xfdf9d146f9890f1:0xdecea19e3511b8e1!2m2!1d-0.1688511!2d5.7151972" target="_blank" rel="noopener">Get directions in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__mark" aria-hidden="true">C<span>&amp;</span>E</p>
+    <p class="footer__line">Evans and Crystal<br>Accra, 2027</p>
+    <p class="footer__credits" data-credits>Photographs, stand-ins until the couple’s own arrive: <a href="https://commons.wikimedia.org/wiki/File:Wedding_couple_in_Nigeria_138.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_52.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_64.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_couple_in_Nigeria_137.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_66.jpg">MediaMOF</a> and <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_63.jpg">MediaMOF</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="script.js"></script>
+</body>
+</html>
