@@ -15,14 +15,26 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- The sealed invitation. Only drawn when scripting runs; opens on a tap, a scroll, a key, or by itself. -->
-<div class="veil" data-veil aria-hidden="true">
-  <div class="veil__flap veil__flap--top"></div>
-  <div class="veil__flap veil__flap--bottom"></div>
-  <button class="seal" type="button" tabindex="-1" data-veil-open>
-    <span class="seal__mark">E<span class="seal__amp">&amp;</span>E</span>
-    <span class="seal__hint">Tap to open</span>
+<!-- The envelope. Only drawn when scripting runs; the seal opens it, so does a scroll or a key. -->
+<div class="veil" data-veil>
+  <div class="env__inside"></div>
+  <div class="letter" aria-hidden="true">
+    <span class="letter__mark">E<span>&amp;</span>E</span>
+    <span class="letter__names">Evans and Enyo</span>
+  </div>
+  <div class="env__pocket"><div class="env__pocket-face"></div></div>
+  <div class="env__flap"><div class="env__flap-face"></div></div>
+  <p class="env__names">Evans &amp; Enyo</p>
+  <button class="wax" type="button" data-veil-open aria-label="Open the invitation">
+    <span class="wax__body"><span class="wax__ring"><span class="wax__mark">E<span>&amp;</span>E</span></span></span>
+    <span class="wax__shine" aria-hidden="true"></span>
   </button>
+  <div class="env__words">
+    <p class="env__date"><time datetime="2027-02-05">Friday 05.02.27</time></p>
+    <p class="env__line">You are warmly invited<br>to celebrate our wedding</p>
+    <p class="env__place">Accra, Ghana</p>
+  </div>
+  <p class="env__hint">Tap the seal to open</p>
 </div>
 
 <header class="nav" data-nav>

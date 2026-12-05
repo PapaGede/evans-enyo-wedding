@@ -22,25 +22,38 @@
   const project = (v, d = 0.99) => (v / 1000) * d / (1 - d);
   const rubberband = (over, dim, c = 0.55) => (over * dim * c) / (dim + c * Math.abs(over));
 
-  /* ---------- The sealed invitation ---------- */
+  /* ---------- The envelope: press, lift, fold, rise, fall away ---------- */
   const veil = document.querySelector('[data-veil]');
   let opened = false;
+  const later = (ms, fn) => setTimeout(fn, ms);
   const open = () => {
     if (opened) return; opened = true;
-    root.classList.add('is-open');
-    if (!veil) return;
-    veil.classList.add('is-opening');
-    try { sessionStorage.setItem('ec-opened', '1'); } catch (e) {}
-    setTimeout(() => veil.classList.add('is-gone'), reduce ? 400 : 1600);
+    try { sessionStorage.setItem('ee-opened', '1'); } catch (e) {}
+    if (!veil) { root.classList.add('is-open'); return; }
+    if (reduce) {
+      veil.classList.add('s4'); root.classList.add('is-open');
+      later(320, () => veil.classList.add('is-gone')); return;
+    }
+    veil.classList.add('is-pressed');                       // the press
+    later(140, () => veil.classList.add('s1'));             // the seal lifts away
+    later(420, () => veil.classList.add('s2'));             // the flap folds back
+    later(1020, () => veil.classList.add('s3'));            // the card rises
+    later(1640, () => { veil.classList.add('s4'); root.classList.add('is-open'); }); // the envelope falls away
+    later(2700, () => veil.classList.add('is-gone'));
   };
   let seen = false;
-  try { seen = sessionStorage.getItem('ec-opened') === '1'; } catch (e) {}
+  try { seen = sessionStorage.getItem('ee-opened') === '1'; } catch (e) {}
   if (!veil || seen) { veil && veil.classList.add('is-gone'); root.classList.add('is-open'); opened = true; }
   else {
-    veil.querySelector('[data-veil-open]').addEventListener('click', open);
-    ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, open, { once: true, passive: true }));
-    veil.addEventListener('pointerdown', open);
-    setTimeout(open, 3400);
+    document.body.style.overflow = 'hidden';
+    const release = () => { document.body.style.overflow = ''; };
+    const go = () => { open(); later(1640, release); };
+    veil.querySelector('[data-veil-open]').addEventListener('click', go);
+    addEventListener('wheel', go, { once: true, passive: true });
+    let ty = null;
+    veil.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    veil.addEventListener('touchmove', (e) => { if (ty !== null && ty - e.touches[0].clientY > 30) go(); }, { passive: true });
+    addEventListener('keydown', (e) => { if (['Enter', ' ', 'Escape', 'ArrowDown', 'PageDown'].includes(e.key) && !opened) { if (e.target === document.body) e.preventDefault(); go(); } });
   }
 
   /* ---------- Carousel: drag, flick, spring ---------- */
