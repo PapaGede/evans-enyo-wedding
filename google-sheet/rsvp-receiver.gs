@@ -7,8 +7,21 @@
 const SHEET_NAME = 'RSVPs';
 const HEADERS = ['Received', 'Full name', 'Attending', 'Phone', 'Note'];
 
+// Uses the sheet this script was opened from. If it was made on its own at
+// script.google.com, it creates "Evans & Crystal RSVPs" in your Drive once and reuses it.
+function book_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const made = SpreadsheetApp.create('Evans & Crystal RSVPs');
+  props.setProperty('SHEET_ID', made.getId());
+  return made;
+}
+
 function sheet_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = book_();
   let sh = book.getSheetByName(SHEET_NAME);
   if (!sh) sh = book.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) {
