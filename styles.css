@@ -288,6 +288,15 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
   .venue__map, .venue__map iframe { min-height: 320px; }
 }
 
+/* Tall phone screens: show the whole photograph, the countdown beneath it */
+@media (max-width: 60rem) and (orientation: portrait) {
+  .countdown { min-height: 0; display: block; background: var(--color-mauve-deep); }
+  .countdown__photo { position: relative; inset: auto; width: 100%; aspect-ratio: 5 / 4; }
+  .countdown__photo > img { top: 0; height: 100%; transform: none !important; }
+  .countdown__scrim { inset: 0 0 auto 0; aspect-ratio: 5 / 4; background: linear-gradient(180deg, transparent 55%, var(--color-mauve-deep) 100%); }
+  .countdown__inner { padding-block: var(--space-lg) var(--space-3xl); }
+}
+
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
