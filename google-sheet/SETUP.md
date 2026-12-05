@@ -4,7 +4,7 @@ About 5 minutes, done once. Use the Google account that should own the guest lis
 
 ## 1. Make the sheet
 1. Go to https://sheets.new to open a new Google Sheet.
-2. Name it, for example **Evans & Crystal RSVPs**.
+2. Name it, for example **Evans & Enyo RSVPs**.
 
 ## 2. Add the receiver script
 1. In the sheet, open **Extensions → Apps Script**.

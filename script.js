@@ -1,4 +1,4 @@
-/* Evans and Crystal: motion and behaviour. No libraries. */
+/* Evans and Enyo: motion and behaviour. No libraries. */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -257,7 +257,7 @@
       // A plain form-encoded POST: Google Apps Script accepts it without a CORS preflight.
       fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
         .then((r) => r.json())
-        .then((res) => { if (!res || !res.ok) throw res; say(`Thank you, ${name.value.trim().split(' ')[0]}. Your reply has reached Evans and Crystal.`); form.reset(); })
+        .then((res) => { if (!res || !res.ok) throw res; say(`Thank you, ${name.value.trim().split(' ')[0]}. Your reply has reached Evans and Enyo.`); form.reset(); })
         .catch(() => say('That did not go through. Please try again in a minute.', true))
         .finally(() => { btn.removeAttribute('aria-busy'); btn.disabled = false; });
     });

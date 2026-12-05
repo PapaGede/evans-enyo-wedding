@@ -1,5 +1,5 @@
 /**
- * Evans and Crystal: RSVP receiver.
+ * Evans and Enyo: RSVP receiver.
  * Paste this whole file into the Google Sheet's Extensions > Apps Script editor,
  * then deploy it as a Web app (see SETUP.md). Every reply becomes one row.
  */
@@ -8,14 +8,14 @@ const SHEET_NAME = 'RSVPs';
 const HEADERS = ['Received', 'Full name', 'Attending', 'Phone', 'Note'];
 
 // Uses the sheet this script was opened from. If it was made on its own at
-// script.google.com, it creates "Evans & Crystal RSVPs" in your Drive once and reuses it.
+// script.google.com, it creates "Evans & Enyo RSVPs" in your Drive once and reuses it.
 function book_() {
   const active = SpreadsheetApp.getActiveSpreadsheet();
   if (active) return active;
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('SHEET_ID');
   if (id) return SpreadsheetApp.openById(id);
-  const made = SpreadsheetApp.create('Evans & Crystal RSVPs');
+  const made = SpreadsheetApp.create('Evans & Enyo RSVPs');
   props.setProperty('SHEET_ID', made.getId());
   return made;
 }
