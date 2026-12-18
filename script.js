@@ -109,7 +109,7 @@
       index = wrapped;
       slides.forEach((s, k) => s.setAttribute('aria-hidden', k === index ? 'false' : 'true'));
       settle(-index * W, velocity, damping, far ? 0.7 : 0.5);
-      paintBars(); sync(); drift(index);
+      paintBars(); drift(index); sync();
     };
 
     /* autoplay with a visible pause, stopped off-screen, on hover, focus, drag and reduced motion */
@@ -118,6 +118,9 @@
       pauseBtn.textContent = state.held ? 'Play' : 'Pause';
       pauseBtn.setAttribute('aria-pressed', state.held ? 'true' : 'false');
       barAnim && barAnim.cancel(); barAnim = null;
+      /* the slow zoom rests with the slideshow: on hover, focus, drag or pause */
+      const d = drifts[index];
+      if (d && d.playState !== 'finished') run ? d.play() : d.pause();
       if (!run) return;
       const span = barBtns[index].querySelector('span');
       barAnim = span.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, easing: 'linear', fill: 'forwards' });
@@ -172,7 +175,7 @@
       state.drag = false;
       const moved = target !== index;
       index = target; slides.forEach((s, k) => s.setAttribute('aria-hidden', k === index ? 'false' : 'true'));
-      settle(-index * W, v, flicked ? 0.82 : 1, 0.45); paintBars(); sync(); if (moved) drift(index);
+      settle(-index * W, v, flicked ? 0.82 : 1, 0.45); paintBars(); if (moved) drift(index); sync();
     };
     frame.addEventListener('pointerup', end);
     frame.addEventListener('pointercancel', end);
@@ -184,7 +187,7 @@
     /* the first drift waits for the envelope to open, so it is seen */
     const root = document.documentElement;
     if (root.classList.contains('is-open') || !document.querySelector('[data-veil]')) drift(0);
-    else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); drift(index); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); drift(index); sync(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- Scroll: the journey thread, the countdown parallax ---------- */
