@@ -1,5 +1,5 @@
 /* Hallmark · shape: Sealed Letter, one thread from the seal to the date · genre: editorial · theme: custom · job: attend · idea: "A sealed invitation opens onto a single thread, drawn by the guest's scroll, that ends on the morning of 5 February" · vibe: "mauve hush, white space, a peach seal"
- * paper: oklch(98.8% 0.005 340) · accent: oklch(55% 0.08 340) with peach oklch(85% 0.075 52) as the seal · display: Italiana · body: Jost · outlier: Pinyon Script (kept for script accents) · logo: the couple's infinity E&E, gold on the envelope, ink on paper · hero: monogram, names and one reply action beside an arched carousel you can drag · nav: a floating glass pill · footer: the logo over the names · imagery: the couple's own photographs, 7, natural · signature: the gold logo pressed in the wax seal that opens the page, and the thread that leads to the countdown
+ * paper: oklch(98.8% 0.005 340) · accent: oklch(55% 0.08 340) with peach oklch(85% 0.075 52) as the seal · display: Italiana · body: Jost · envelope: Purgatory (the invitation text only) · logo: the couple's infinity E&E, gold on the envelope, ink on paper · hero: monogram, names and one reply action beside an arched carousel you can drag · nav: a floating glass pill · footer: the logo over the names · imagery: the couple's own photographs, 7, natural · signature: the gold logo pressed in the wax seal that opens the page, and the thread that leads to the countdown
  * axes: light/high-contrast-serif/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, the journey copy waits on the couple's own story; set it as visible fills rather than inventing one */
 /* Hallmark · dismissed F4 · the bar fill is a carousel progress line, not a button recipe */
@@ -39,7 +39,7 @@ body { font-weight: 300; letter-spacing: 0.005em; }
 /* ---------- Nav: a floating glass pill ---------- */
 .nav { position: fixed; top: var(--space-md); left: 0; right: 0; z-index: var(--z-sticky-nav); display: flex; justify-content: center; pointer-events: none; }
 .nav__pill { pointer-events: auto; display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-2xs); border: 1px solid color-mix(in oklab, var(--color-paper) 70%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-paper) 72%, transparent); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 8px 30px color-mix(in oklab, var(--color-ink) 10%, transparent); }
-.nav__mark { display: flex; align-items: center; justify-content: center; min-width: 52px; min-height: 40px; padding: 0 var(--space-sm); font: 400 1.6rem/1 var(--font-outlier); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-pill); }
+.nav__mark { display: flex; align-items: center; justify-content: center; min-width: 52px; min-height: 40px; padding: 0 var(--space-sm); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-pill); }
 .nav__mark img { display: block; width: 52px; height: auto; }
 .nav__link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 .nav__link:hover { background: color-mix(in oklab, var(--color-paper-3) 70%, transparent); }
@@ -161,6 +161,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .footer__line { font: 400 var(--text-lg)/1.4 var(--font-display); color: var(--color-ink-2); }
 
 /* ---------- The envelope ---------- */
+@font-face { font-family: 'Purgatory'; src: url('fonts/Purgatory.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 .veil { display: none; }
 .js .veil { display: block; position: fixed; inset: 0; z-index: var(--z-modal); overflow: hidden; perspective: 1800px; background: var(--color-env-in); }
 .env__inside { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 40%, var(--color-env-lo), var(--color-env-in)); transition: opacity 700ms var(--ease-soft); }
@@ -186,12 +187,11 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
   var(--color-env); }
 
 /* gold lettering */
-.env__names, .env__date, .env__line, .env__place { margin: 0; color: var(--color-gold-2); background: linear-gradient(180deg, var(--color-gold) 15%, var(--color-gold-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.env__names { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1 var(--font-display); letter-spacing: 0.02em; }
+.env__names, .env__date, .env__line { padding: 0.35em 0.4em; margin: -0.35em 0; white-space: nowrap; color: var(--color-gold-2); background: linear-gradient(180deg, var(--color-gold) 15%, var(--color-gold-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.env__names { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font: 400 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-envelope); letter-spacing: 0.02em; }
 .env__words { position: absolute; left: 0; right: 0; top: 60%; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); text-align: center; padding-inline: var(--space-lg); }
-.env__date { font: 400 clamp(2.8rem, 6.5vw, 4.6rem)/1 var(--font-display); letter-spacing: 0.02em; }
-.env__line { font: 400 clamp(1.7rem, 3.6vw, 2.4rem)/1.2 var(--font-outlier); padding-inline: var(--space-2xs); }
-.env__place { margin-top: var(--space-md); font: 400 1.25rem/1 var(--font-display); letter-spacing: 0.02em; }
+.env__date { font: 400 clamp(2.4rem, 9vw, 4.6rem)/1 var(--font-envelope); letter-spacing: 0.02em; }
+.env__line { margin-top: var(--space-2xs); font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.25 var(--font-envelope); }
 .env__hint { position: absolute; left: 0; right: 0; bottom: var(--space-xl); margin: 0; text-align: center; font-size: 1rem; color: color-mix(in oklab, var(--color-gold) 75%, transparent); }
 
 /* the wax seal */
@@ -210,7 +210,6 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .js .veil .env__names { animation-delay: 150ms; }
 .js .veil .env__date { animation-delay: 650ms; }
 .js .veil .env__line { animation-delay: 760ms; }
-.js .veil .env__place { animation-delay: 870ms; }
 .js .veil .env__hint { animation: env-fade 900ms var(--ease-soft) 1700ms both; }
 .js .veil .wax__body { animation: wax-press 900ms cubic-bezier(0.34, 1.4, 0.64, 1) 350ms both; }
 .js .veil .wax__shine::before { animation: wax-shine 1400ms var(--ease-soft) 1500ms both; }
