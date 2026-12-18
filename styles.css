@@ -6,7 +6,7 @@
 /* Hallmark · dismissed F6 · the countdown title holds no figures */
 /* Hallmark · waive 2b · two gold tokens, hue 64 to 78, on the deep mauve envelope · the couple asked for gold foil lettering on the envelope like their reference */
 /* Hallmark · waive 47c · a mauve envelope with clip-path flap and pocket and a shaded wax seal · the couple asked for their reference envelope landing that opens into the site */
-@import url("./tokens.css");
+@import url("./tokens.css?v=4");
 @import url("./base.css");
 
 /* ---------- Page ---------- */
@@ -188,7 +188,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 
 /* gold lettering */
 .env__names, .env__date, .env__line { padding: 0.2em 0.3em; margin: -0.2em 0; white-space: nowrap; color: var(--color-gold-2); background: linear-gradient(180deg, var(--color-gold) 15%, var(--color-gold-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.env__names { position: absolute; left: 0; right: 0; top: 13%; padding: 0.5em 0.6em 0.9em; margin: -0.5em 0 -0.9em; text-align: center; font: 400 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-envelope); letter-spacing: 0.02em; }
+.env__names { position: absolute; left: 0; right: 0; top: 13%; padding: 0.8em 0.8em 1.1em; margin: -0.8em 0 -1.1em; text-align: center; font: 400 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-envelope); letter-spacing: 0.02em; }
 .env__words { position: absolute; left: 0; right: 0; top: 60%; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); text-align: center; padding-inline: var(--space-lg); }
 .env__date { font: 400 clamp(2.4rem, 9vw, 4.6rem)/1 var(--font-display); letter-spacing: 0.02em; }
 .env__line { font: 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--font-display); letter-spacing: 0.02em; }
