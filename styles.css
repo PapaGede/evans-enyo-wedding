@@ -125,9 +125,6 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .chapter:nth-child(odd) .chapter__body { margin-left: auto; }
 .chapter--last .chapter__title { color: var(--color-accent); }
 .chapter__yes { font: 400 var(--text-lg)/1.3 var(--font-display); color: var(--color-accent); }
-.chapter__photo { margin: var(--space-lg) 0 0; width: min(100%, 320px); aspect-ratio: 3 / 4; border-radius: var(--radius-card); overflow: hidden; }
-.chapter:nth-child(odd) .chapter__photo { margin-left: auto; }
-.chapter__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Countdown over one photograph ---------- */
 .countdown { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; color: var(--color-on-photo); isolation: isolate; }
