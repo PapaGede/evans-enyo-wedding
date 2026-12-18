@@ -9,6 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eeternal-love.vercel.app/">
+<meta property="og:title" content="Evans and Enyo, 5 February 2027">
+<meta property="og:description" content="You are warmly invited to celebrate our wedding in Accra.">
+<meta property="og:image" content="https://eeternal-love.vercel.app/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -19,14 +29,13 @@
 <div class="veil" data-veil>
   <div class="env__inside"></div>
   <div class="letter" aria-hidden="true">
-    <span class="letter__mark">E<span>&amp;</span>E</span>
-    <span class="letter__names">Evans and Enyo</span>
+    <img class="letter__logo" src="images/logo-gold-full.png" width="568" height="422" alt="">
   </div>
   <div class="env__pocket"><div class="env__pocket-face"></div></div>
   <div class="env__flap"><div class="env__flap-face"></div></div>
   <p class="env__names">Evans &amp; Enyo</p>
   <button class="wax" type="button" data-veil-open aria-label="Open the invitation">
-    <span class="wax__body"><span class="wax__ring"><span class="wax__mark">E<span>&amp;</span>E</span></span></span>
+    <span class="wax__body"><span class="wax__ring"><img class="wax__mark" src="images/logo-gold-mark.png" width="480" height="258" alt=""></span></span>
     <span class="wax__shine" aria-hidden="true"></span>
   </button>
   <div class="env__words">
@@ -39,7 +48,7 @@
 
 <header class="nav" data-nav>
   <nav class="nav__pill" aria-label="Sections">
-    <a class="nav__mark" href="#top" aria-label="Back to the top">E<span>&amp;</span>E</a>
+    <a class="nav__mark" href="#top" aria-label="Evans and Enyo, back to the top"><img src="images/logo-bw-mark.png" width="480" height="258" alt=""></a>
     <a class="nav__link" href="#journey">Journey</a>
     <a class="nav__link" href="#countdown">Countdown</a>
     <a class="nav__link nav__link--reply" href="#rsvp">RSVP</a>
@@ -53,8 +62,7 @@
     <div class="container hero__grid">
       <div class="hero__text">
         <div class="monogram" data-rise style="--i:0">
-          <svg class="monogram__ring" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="75" rx="56" ry="71" pathLength="1"/></svg>
-          <span class="monogram__letters" aria-hidden="true">E<span class="monogram__amp">&amp;</span>E</span>
+          <img class="monogram__logo" src="images/logo-bw-mark.png" width="480" height="258" alt="The Evans and Enyo monogram">
         </div>
         <h1 class="hero__title" id="hero-title">
           <span class="line" data-rise style="--i:1">Evans</span>
@@ -70,28 +78,28 @@
         <div class="carousel__frame" tabindex="0" aria-label="Use the arrow keys to move between photographs">
           <ul class="carousel__track" data-track>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 5">
-              <div class="photo" data-slot="carousel-1" data-alt="Evans and Enyo, a favourite portrait of the two of you">
-                <img src="images/carousel-1.jpg" width="1200" height="1500" alt="A bride and groom smiling together, she holds a white bouquet" fetchpriority="high" draggable="false" style="object-position: 50% 30%">
+              <div class="photo" data-slot="carousel-1" >
+                <img src="images/carousel-1.jpg" width="1200" height="1600" alt="A selfie of Evans and Enyo in front of the London Eye on a sunny day" fetchpriority="high" draggable="false" style="object-position: 50% 40%">
               </div>
             </li>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 5">
-              <div class="photo" data-slot="carousel-2" data-alt="Evans and Enyo in traditional dress, at the engagement">
-                <img src="images/carousel-2.jpg" width="1200" height="1500" alt="A couple laughing in matching purple traditional dress" loading="lazy" draggable="false" style="object-position: 50% 25%">
+              <div class="photo" data-slot="carousel-2" >
+                <img src="images/carousel-2.jpg" width="1492" height="1600" alt="Evans and Enyo by the Thames, looking at each other with the Houses of Parliament behind them" loading="lazy" draggable="false" style="object-position: 50% 50%">
               </div>
             </li>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 5">
-              <div class="photo" data-slot="carousel-3" data-alt="Evans and Enyo, an outdoor portrait">
-                <img src="images/carousel-3.jpg" width="1200" height="1500" alt="A bride and groom in white standing side by side at an outdoor ceremony" loading="lazy" draggable="false" style="object-position: 50% 35%">
+              <div class="photo" data-slot="carousel-3" >
+                <img src="images/carousel-3.jpg" width="1600" height="1200" alt="Evans and Enyo smiling together in a garden full of plants" loading="lazy" draggable="false" style="object-position: 42% 50%">
               </div>
             </li>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 5">
-              <div class="photo" data-slot="carousel-4" data-alt="Evans and Enyo, a playful portrait">
-                <img src="images/carousel-4.jpg" width="1200" height="1500" alt="A groom dipping his laughing bride in a lace gown" loading="lazy" draggable="false" style="object-position: 50% 30%">
+              <div class="photo" data-slot="carousel-4" >
+                <img src="images/carousel-4.jpg" width="900" height="1600" alt="A close selfie of Evans and Enyo under a canopy of trees" loading="lazy" draggable="false" style="object-position: 50% 60%">
               </div>
             </li>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 5">
-              <div class="photo" data-slot="carousel-5" data-alt="The engagement ring, Enyo’s hand in Evans’s">
-                <img src="images/carousel-5.jpg" width="1200" height="1500" alt="Two hands held together, an engagement ring on her finger" loading="lazy" draggable="false" style="object-position: 50% 50%">
+              <div class="photo" data-slot="carousel-5" >
+                <img src="images/carousel-5.jpg" width="1600" height="1200" alt="Enyo showing her engagement ring while Evans gives a thumbs up" loading="lazy" draggable="false" style="object-position: 45% 50%">
               </div>
             </li>
           </ul>
@@ -115,34 +123,36 @@
     <div class="container">
       <div class="journey__head">
         <h2 class="section-title" id="journey-title" data-reveal data-mask><span class="mask"><span>Our journey</span></span></h2>
-        <p class="journey__lede" data-reveal style="--i:1">Every road on this page leads to one morning in February.</p>
+        <p class="journey__lede" data-reveal style="--i:1">Every road on this page leads to one afternoon in February.</p>
       </div>
 
       <div class="journey__body" data-thread>
       <ol class="journey__list">
         <li class="chapter" data-reveal>
           <span class="chapter__node" aria-hidden="true"></span>
-          <p class="chapter__when"><span class="fill">Year</span></p>
-          <h3 class="chapter__title">The first hello</h3>
-          <p class="chapter__body"><span class="fill">Where and how Evans and Enyo first met.</span></p>
+          <p class="chapter__when">Early November 2025</p>
+          <h3 class="chapter__title">It started with a hello…</h3>
+          <p class="chapter__body">One mutual friend, a WhatsApp conversation and an unexpected connection. What began with a simple hello soon became daily conversations and a friendship that felt a little different. We finally met in person in Kettering, UK, where Enyo was ministering in song. Little did we know, something beautiful had begun!</p>
         </li>
         <li class="chapter" data-reveal>
           <span class="chapter__node" aria-hidden="true"></span>
-          <p class="chapter__when"><span class="fill">Year</span></p>
-          <h3 class="chapter__title">Friends, then more</h3>
-          <p class="chapter__body"><span class="fill">The moment it became more than friendship.</span></p>
+          <p class="chapter__when">Late November 2025</p>
+          <h3 class="chapter__title">Friends? Well, not for long!</h3>
+          <p class="chapter__body">Somewhere between the laughter and endless conversations, friendship blossomed into something more. In November 2025, Evans made it official by asking Enyo to be his girlfriend. One question, one YES, and the beginning of our love story.</p>
         </li>
         <li class="chapter" data-reveal>
           <span class="chapter__node" aria-hidden="true"></span>
-          <p class="chapter__when"><span class="fill">Year</span></p>
-          <h3 class="chapter__title">The question</h3>
-          <p class="chapter__body"><span class="fill">How Evans asked, and what Enyo said.</span></p>
+          <p class="chapter__when">May 2026</p>
+          <h3 class="chapter__title">Plot twist! She thought it was his birthday surprise…</h3>
+          <p class="chapter__body">May 2026 was supposed to be all about Evans’ birthday. Enyo had a surprise planned, but Evans had one of his own! At SEA LIFE London, he turned the tables, got down on one knee and popped the question.</p>
+          <p class="chapter__body chapter__yes">And, of course… she said yes! 💍</p>
+          <figure class="chapter__photo photo"><img src="images/proposal.jpg" width="1200" height="1600" alt="Evans and Enyo in the glass tunnel at SEA LIFE London, surrounded by blue water" loading="lazy"></figure>
         </li>
         <li class="chapter chapter--last" data-reveal>
           <span class="chapter__node" aria-hidden="true"></span>
           <p class="chapter__when"><time datetime="2027-02-05">5 February 2027</time></p>
-          <h3 class="chapter__title">Forever begins</h3>
-          <p class="chapter__body">We say our vows at Action Chapel International, with you beside us.</p>
+          <h3 class="chapter__title">And now, forever begins…</h3>
+          <p class="chapter__body">From a simple hello to a lifetime together. Two hearts, one love and countless memories still to make. We can’t wait to celebrate our forever with you!</p>
         </li>
       </ol>
       <span class="journey__thread" aria-hidden="true"><span class="journey__ink" data-thread-ink></span></span>
@@ -152,8 +162,8 @@
 
   <!-- 3 · Countdown over one photograph -->
   <section class="countdown" id="countdown" aria-labelledby="countdown-title">
-    <div class="countdown__photo photo" data-grow data-slot="countdown" data-alt="One wide photograph of Evans and Enyo together, landscape">
-      <img src="images/countdown.jpg" width="2400" height="1920" alt="A bride and groom walking hand in hand under an arch of trees" loading="lazy" style="object-position: 50% 45%" data-parallax>
+    <div class="countdown__photo photo" data-grow data-slot="countdown" >
+      <img src="images/countdown.jpg" width="2048" height="1650" alt="Evans and Enyo by the Thames with Big Ben and the Houses of Parliament behind them" loading="lazy" style="object-position: 45% 60%" data-parallax>
     </div>
     <div class="countdown__scrim" data-grow aria-hidden="true"></div>
     <div class="container countdown__inner">
@@ -220,9 +230,8 @@
 
 <footer class="footer">
   <div class="container footer__inner">
-    <p class="footer__mark" aria-hidden="true">E<span>&amp;</span>E</p>
+    <img class="footer__logo" src="images/logo-bw-mark.png" width="480" height="258" alt="" loading="lazy">
     <p class="footer__line">Evans and Enyo<br>Accra, 2027</p>
-    <p class="footer__credits" data-credits>Photographs, stand-ins until the couple’s own arrive: <a href="https://commons.wikimedia.org/wiki/File:Wedding_couple_in_Nigeria_138.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_52.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_64.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_couple_in_Nigeria_137.jpg">MediaMOF</a>, <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_66.jpg">MediaMOF</a> and <a href="https://commons.wikimedia.org/wiki/File:Wedding_Portraits_63.jpg">MediaMOF</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
   </div>
 </footer>
 
