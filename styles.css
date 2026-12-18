@@ -6,6 +6,7 @@
 /* Hallmark · dismissed F6 · the countdown title holds no figures */
 /* Hallmark · waive 2b · two gold tokens, hue 64 to 78, on the deep mauve envelope · the couple asked for gold foil lettering on the envelope like their reference */
 /* Hallmark · waive 47c · a mauve envelope with clip-path flap and pocket and a shaded wax seal · the couple asked for their reference envelope landing that opens into the site */
+/* Hallmark · note 30a · the four journey emoji stay: the couple chose them (a wave, the two of them, the birthday cake, infinity). The lint reports them as FAIL by design; this is the accepted exception */
 @import url("./tokens.css?v=4");
 @import url("./base.css");
 
@@ -91,9 +92,11 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .js .journey__ink { transform: scaleY(var(--p, 0)); }
 .chapter { position: relative; width: 50%; padding-right: var(--space-3xl); text-align: right; }
 .chapter:nth-child(even) { margin-left: 50%; padding-right: 0; padding-left: var(--space-3xl); text-align: left; }
-.chapter__node { position: absolute; top: var(--space-xs); right: -9px; width: 17px; height: 17px; border: 1px solid var(--color-mauve); border-radius: 50%; background: var(--color-paper); z-index: var(--z-base); transition: background-color var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
-.chapter:nth-child(even) .chapter__node { right: auto; left: -8px; }
-.chapter.is-lit .chapter__node { background: var(--color-peach); transform: scale(1.25); }
+.chapter__node { position: absolute; top: calc(var(--space-xs) - 14px); right: -22px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--color-mauve); border-radius: 50%; background: var(--color-paper); z-index: var(--z-base); transition: background-color var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.chapter:nth-child(even) .chapter__node { right: auto; left: -21px; }
+.chapter__emoji { font: 400 1.3rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; filter: grayscale(1); opacity: 0.55; transition: filter var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+.chapter.is-lit .chapter__emoji { filter: none; opacity: 1; }
+.chapter.is-lit .chapter__node { background: var(--color-peach-2); transform: scale(1.1); }
 .chapter__when { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
 .chapter__title { font-size: var(--text-display-s); font-weight: 400; line-height: 1.05; letter-spacing: var(--tracking-display); color: var(--color-ink); }
 .chapter__body { margin-top: var(--space-sm); max-width: 46ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
@@ -267,10 +270,11 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
   .hero__text, .carousel { grid-column: 1 / -1; }
   .carousel__frame { height: min(70svh, 620px); }
   .rsvp__card, .venue { grid-column: 1 / -1; }
-  .chapter, .chapter:nth-child(even) { width: 100%; margin-left: 0; padding-left: var(--space-xl); padding-right: 0; text-align: left; }
-  .chapter__node, .chapter:nth-child(even) .chapter__node { left: -8px; right: auto; }
+  .chapter, .chapter:nth-child(even) { width: 100%; margin-left: 0; padding-left: calc(36px + var(--space-md)); padding-right: 0; text-align: left; }
+  .chapter__node, .chapter:nth-child(even) .chapter__node { left: 0; right: auto; width: 36px; height: 36px; top: calc(var(--space-xs) - 10px); }
+  .chapter__emoji { font-size: 1.05rem; }
   .chapter:nth-child(odd) .chapter__body { margin-left: 0; }
-  .journey__thread { left: 0; transform: none; }
+  .journey__thread { left: 18px; transform: none; }
   .js .chapter[data-reveal], .js .chapter[data-reveal]:nth-child(even) { transform: translateY(28px); }
   .js .chapter[data-reveal].is-in { transform: none; }
   .clock__unit { padding-inline: var(--space-md); }
