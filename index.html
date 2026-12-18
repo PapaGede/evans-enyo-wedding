@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Purgatory.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -99,7 +99,7 @@
             </li>
             <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 5">
               <div class="photo" data-slot="carousel-5" >
-                <img src="images/carousel-5.jpg" width="1600" height="1200" alt="Enyo showing her engagement ring while Evans gives a thumbs up" loading="lazy" draggable="false" style="object-position: 45% 50%">
+                <img src="images/carousel-5.jpg" width="1600" height="1289" alt="Evans and Enyo by the Thames with Big Ben and the Houses of Parliament behind them" loading="lazy" draggable="false" style="object-position: 45% 50%">
               </div>
             </li>
           </ul>
@@ -163,7 +163,7 @@
   <!-- 3 · Countdown over one photograph -->
   <section class="countdown" id="countdown" aria-labelledby="countdown-title">
     <div class="countdown__photo photo" data-grow data-slot="countdown" >
-      <img src="images/countdown.jpg" width="2048" height="1650" alt="Evans and Enyo by the Thames with Big Ben and the Houses of Parliament behind them" loading="lazy" style="object-position: 45% 60%" data-parallax>
+      <img src="images/countdown.jpg" width="2048" height="1536" alt="Enyo showing her engagement ring while Evans smiles and gives a thumbs up" loading="lazy" style="object-position: 50% 30%" data-parallax>
     </div>
     <div class="countdown__scrim" data-grow aria-hidden="true"></div>
     <div class="container countdown__inner">
@@ -237,6 +237,6 @@
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

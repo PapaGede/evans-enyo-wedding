@@ -86,6 +86,16 @@
         imgs[i] && (imgs[i].style.transform = `translate3d(${-off * W * 0.28}px,0,0) scale(1.08)`);
       }
     };
+    /* a slow drift on the photo in view: in on one, out on the next. The last frame holds, so nothing jumps as it slides away */
+    const photos = slides.map((s) => s.querySelector('.photo'));
+    const drifts = [];
+    const drift = (i) => {
+      if (reduce || !photos[i] || !photos[i].animate) return;
+      drifts[i] && drifts[i].cancel();
+      const zoomIn = i % 2 === 0;
+      const a = 'scale(1)', b = 'scale(1.12)';
+      drifts[i] = photos[i].animate([{ transform: zoomIn ? a : b }, { transform: zoomIn ? b : a }], { duration: HOLD + 2500, easing: 'cubic-bezier(0.33, 0, 0.67, 1)', fill: 'forwards' });
+    };
     const paintBars = () => barBtns.forEach((b, i) => { b.classList.toggle('is-past', i < index); b.toggleAttribute('aria-current', i === index); b.querySelector('span').style.transform = ''; });
 
     const settle = (to, velocity = 0, damping = 1, response = 0.5) => {
@@ -99,7 +109,7 @@
       index = wrapped;
       slides.forEach((s, k) => s.setAttribute('aria-hidden', k === index ? 'false' : 'true'));
       settle(-index * W, velocity, damping, far ? 0.7 : 0.5);
-      paintBars(); sync();
+      paintBars(); sync(); drift(index);
     };
 
     /* autoplay with a visible pause, stopped off-screen, on hover, focus, drag and reduced motion */
@@ -160,8 +170,9 @@
       target = clamp(target, Math.max(0, index - 1), Math.min(n - 1, index + 1));
       const flicked = Math.abs(v) > 400;
       state.drag = false;
+      const moved = target !== index;
       index = target; slides.forEach((s, k) => s.setAttribute('aria-hidden', k === index ? 'false' : 'true'));
-      settle(-index * W, v, flicked ? 0.82 : 1, 0.45); paintBars(); sync();
+      settle(-index * W, v, flicked ? 0.82 : 1, 0.45); paintBars(); sync(); if (moved) drift(index);
     };
     frame.addEventListener('pointerup', end);
     frame.addEventListener('pointercancel', end);
@@ -170,6 +181,10 @@
     addEventListener('resize', () => { W = frame.clientWidth; x = -index * W; render(); });
     slides.forEach((s, k) => s.setAttribute('aria-hidden', k === 0 ? 'false' : 'true'));
     paintBars(); render();
+    /* the first drift waits for the envelope to open, so it is seen */
+    const root = document.documentElement;
+    if (root.classList.contains('is-open') || !document.querySelector('[data-veil]')) drift(0);
+    else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); drift(index); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- Scroll: the journey thread, the countdown parallax ---------- */
