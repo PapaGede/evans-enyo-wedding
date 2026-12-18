@@ -97,6 +97,26 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .chapter__emoji { font: 400 1.3rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; filter: grayscale(1); opacity: 0.55; transition: filter var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
 .chapter.is-lit .chapter__emoji { filter: none; opacity: 1; }
 .chapter.is-lit .chapter__node { background: var(--color-peach-2); transform: scale(1.1); }
+/* the emoji come alive as the thread reaches them; scrolling back up and down plays them again */
+.chapter__node::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--color-mauve); opacity: 0; pointer-events: none; }
+.chapter.is-lit .chapter__node::before { animation: node-ripple 1100ms var(--ease-out) 1 both; }
+@keyframes node-ripple { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
+/* hello: a wave from the wrist, quick then settling */
+.chapter.is-lit .chapter__node--wave .chapter__emoji { transform-origin: 70% 85%; animation: emo-wave 1600ms cubic-bezier(0.36, 0, 0.3, 1) 200ms 1 both; }
+@keyframes emo-wave { 0% { transform: rotate(0); } 12% { transform: rotate(18deg); } 26% { transform: rotate(-10deg); } 40% { transform: rotate(16deg); } 54% { transform: rotate(-6deg); } 68% { transform: rotate(10deg); } 84% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+/* friends: two little hops with squash on landing */
+.chapter.is-lit .chapter__node--hop .chapter__emoji { transform-origin: 50% 100%; animation: emo-hop 1300ms var(--ease-out) 200ms 1 both; }
+@keyframes emo-hop { 0% { transform: translateY(0) scale(1, 1); } 10% { transform: translateY(0) scale(1.12, 0.88); } 26% { transform: translateY(-9px) scale(0.94, 1.08); } 42% { transform: translateY(0) scale(1.1, 0.9); } 56% { transform: translateY(-5px) scale(0.97, 1.04); } 70% { transform: translateY(0) scale(1.05, 0.95); } 84%, 100% { transform: translateY(0) scale(1, 1); } }
+/* birthday: the cake pops and a ring of confetti bursts out */
+.chapter.is-lit .chapter__node--cake .chapter__emoji { animation: emo-pop 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms 1 both; }
+@keyframes emo-pop { 0% { transform: scale(1); } 35% { transform: scale(1.45) rotate(-8deg); } 100% { transform: scale(1) rotate(0); } }
+.chapter__node--cake::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none;
+  box-shadow: 0 -26px 0 var(--color-peach), 18px -18px 0 var(--color-mauve), 26px 0 0 var(--color-gold-2), 18px 18px 0 var(--color-peach), 0 26px 0 var(--color-mauve), -18px 18px 0 var(--color-gold-2), -26px 0 0 var(--color-peach), -18px -18px 0 var(--color-mauve); }
+.chapter.is-lit .chapter__node--cake::after { animation: emo-confetti 1000ms var(--ease-out) 320ms 1 both; }
+@keyframes emo-confetti { 0% { transform: scale(0.3) rotate(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.5) rotate(40deg); opacity: 0; } }
+/* forever: it keeps tracing its own figure-eight, gently */
+.chapter.is-lit .chapter__node--loop .chapter__emoji { animation: emo-loop 3600ms linear 300ms infinite; }
+@keyframes emo-loop { 0% { transform: translate(0, 0); } 12.5% { transform: translate(3px, -2px); } 25% { transform: translate(5px, 0); } 37.5% { transform: translate(3px, 2px); } 50% { transform: translate(0, 0); } 62.5% { transform: translate(-3px, -2px); } 75% { transform: translate(-5px, 0); } 87.5% { transform: translate(-3px, 2px); } 100% { transform: translate(0, 0); } }
 .chapter__when { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
 .chapter__title { font-size: var(--text-display-s); font-weight: 400; line-height: 1.05; letter-spacing: var(--tracking-display); color: var(--color-ink); }
 .chapter__body { margin-top: var(--space-sm); max-width: 46ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
@@ -298,6 +318,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .chapter.is-lit .chapter__emoji, .chapter.is-lit .chapter__node::before, .chapter.is-lit .chapter__node::after { animation: none; }
   html { scroll-behavior: auto; }
   .js [data-rise], .js [data-reveal], .js .carousel, .js .chapter[data-reveal], .js [data-reveal][data-from], .js [data-mask] .mask > span { opacity: 1; transform: none; transition: none; }
   [data-grow] { clip-path: none; }
