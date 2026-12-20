@@ -5,7 +5,8 @@
  */
 
 const SHEET_NAME = 'RSVPs';
-const HEADERS = ['Received', 'Full name', 'Attending', 'Phone', 'Note'];
+// Email is the last column, so replies saved before it was added stay lined up.
+const HEADERS = ['Received', 'Full name', 'Attending', 'Phone', 'Note', 'Email'];
 
 // Uses the sheet this script was opened from. If it was made on its own at
 // script.google.com, it creates "Evans & Enyo RSVPs" in your Drive once and reuses it.
@@ -28,6 +29,9 @@ function sheet_() {
     sh.appendRow(HEADERS);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
     sh.setFrozenRows(1);
+  } else if (sh.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) {
+    // an older sheet: add the new heading once
+    sh.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1]).setFontWeight('bold');
   }
   return sh;
 }
@@ -46,8 +50,9 @@ function doPost(e) {
     const p = (e && e.parameter) || {};
     const name = clean_(p.name, 120);
     const attending = p.attending === 'yes' ? 'Yes' : p.attending === 'no' ? 'No' : '';
-    if (name.length < 2 || !attending) return reply_({ ok: false, error: 'missing' });
-    sheet_().appendRow([new Date(), name, attending, clean_(p.phone, 40), clean_(p.note, 1000)]);
+    const email = clean_(p.email, 200).toLowerCase();
+    if (name.length < 2 || !attending || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply_({ ok: false, error: 'missing' });
+    sheet_().appendRow([new Date(), name, attending, clean_(p.phone, 40), clean_(p.note, 1000), email]);
     return reply_({ ok: true });
   } catch (err) {
     return reply_({ ok: false, error: 'server' });

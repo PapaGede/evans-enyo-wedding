@@ -278,16 +278,20 @@
   document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     const help = form.querySelector('[aria-live]');
     const name = form.querySelector('#guest-name');
+    const email = form.querySelector('#guest-email');
     const seg = form.querySelector('.seg');
     const btn = form.querySelector('button[type="submit"]');
     const say = (msg, err) => { help.textContent = msg; help.classList.toggle('is-error', !!err); };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const okName = name.value.trim().length > 1;
+      const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
       const okAtt = !!form.querySelector('input[name="attending"]:checked');
       name.toggleAttribute('aria-invalid', !okName);
       seg.toggleAttribute('aria-invalid', !okAtt);
+      email && email.toggleAttribute('aria-invalid', !okEmail);
       if (!okName) { name.setAttribute('aria-describedby', help.id); say('Please write your full name, as it appears on your invitation.', true); name.focus(); return; }
+      if (!okEmail) { email.setAttribute('aria-describedby', help.id); say('Please write a valid email address, like name@example.com.', true); email.focus(); return; }
       if (!okAtt) { say('Please choose whether you will be there.', true); form.querySelector('#att-yes').focus(); return; }
       if (!form.dataset.endpoint) { say('Nothing was sent: this form is not connected yet.', true); return; }
       btn.setAttribute('aria-busy', 'true'); btn.disabled = true; say('Sending your reply…');
