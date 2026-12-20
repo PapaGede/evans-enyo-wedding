@@ -26,7 +26,7 @@ To check it works, open that URL in a browser. You should see `{"ok":true,"note"
 Paste the `/exec` URL into the chat. Claude adds it to the website and republishes it.
 (If you'd rather do it yourself: in `index.html`, put the URL between the quotes of `data-endpoint=""` on the `<form>` line.)
 
-Replies appear in a tab called **RSVPs** with the columns Received, Full name, Attending, Phone and Note.
+Replies appear in a tab called **RSVPs** with the columns Received, Full name, Attending, Phone, Note and Email.
 
 ## If you change the script later
 Use **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. That keeps the same URL. Making a "New deployment" instead gives a new URL, which would then need to go into the website.
