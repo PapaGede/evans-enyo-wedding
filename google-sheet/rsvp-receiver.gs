@@ -52,7 +52,10 @@ function doPost(e) {
     const attending = p.attending === 'yes' ? 'Yes' : p.attending === 'no' ? 'No' : '';
     const email = clean_(p.email, 200).toLowerCase();
     if (name.length < 2 || !attending || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply_({ ok: false, error: 'missing' });
-    sheet_().appendRow([new Date(), name, attending, clean_(p.phone, 40), clean_(p.note, 1000), email]);
+    // a leading apostrophe keeps a phone number as text, so 0244… keeps its 0
+    let phone = clean_(p.phone, 40);
+    if (phone && phone[0] !== "'") phone = "'" + phone;
+    sheet_().appendRow([new Date(), name, attending, phone, clean_(p.note, 1000), email]);
     return reply_({ ok: true });
   } catch (err) {
     return reply_({ ok: false, error: 'server' });
