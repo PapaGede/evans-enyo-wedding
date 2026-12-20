@@ -150,8 +150,11 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .rsvp__card { grid-column: 1 / span 5; padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent), 0 20px 50px color-mix(in oklab, var(--color-ink) 7%, transparent); }
 .rsvp__note { margin-top: var(--space-lg); display: grid; gap: var(--space-sm); max-width: 46ch; }
 .rsvp__note p { font-size: 1.0625rem; font-weight: 400; line-height: 1.65; color: var(--color-ink); }
-.contacts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
-.contacts li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-size: 1.0625rem; }
+.contacts { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-xs); }
+.contacts__intro { font-size: var(--text-sm); color: var(--color-ink-2); }
+.contacts ul { list-style: none; padding: 0; margin: 0; display: grid; }
+.contacts li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); }
+.contacts li:last-child { border-bottom: 0; }
 .contacts__name { color: var(--color-ink-2); }
 .contacts a { color: var(--color-ink); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .contacts a:hover { color: var(--color-mauve); }
