@@ -286,6 +286,7 @@
     const help = form.querySelector('[aria-live]');
     const name = form.querySelector('#guest-name');
     const email = form.querySelector('#guest-email');
+    const phone = form.querySelector('#guest-phone');
     const seg = form.querySelector('.seg');
     const btn = form.querySelector('button[type="submit"]');
     const say = (msg, err) => { help.textContent = msg; help.classList.toggle('is-error', !!err); };
@@ -294,12 +295,15 @@
       const okName = name.value.trim().length > 1;
       const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
       const okAtt = !!form.querySelector('input[name="attending"]:checked');
+      const okPhone = !phone || phone.value.replace(/\D/g, '').length >= 9;
       name.toggleAttribute('aria-invalid', !okName);
       seg.toggleAttribute('aria-invalid', !okAtt);
       email && email.toggleAttribute('aria-invalid', !okEmail);
+      phone && phone.toggleAttribute('aria-invalid', !okPhone);
       if (!okName) { name.setAttribute('aria-describedby', help.id); say('Please write your full name, as it appears on your invitation.', true); name.focus(); return; }
       if (!okAtt) { say('Please choose whether you will be there.', true); form.querySelector('#att-yes').focus(); return; }
       if (!okEmail) { email.setAttribute('aria-describedby', help.id); say('Please write a valid email address, like name@example.com.', true); email.focus(); return; }
+      if (!okPhone) { phone.setAttribute('aria-describedby', help.id); say('Please write a phone number we can reach you on.', true); phone.focus(); return; }
       if (!form.dataset.endpoint) { say('Nothing was sent: this form is not connected yet.', true); return; }
       btn.setAttribute('aria-busy', 'true'); btn.disabled = true; say('Sending your reply…');
       // A plain form-encoded POST: Google Apps Script accepts it without a CORS preflight.

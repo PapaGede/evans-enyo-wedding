@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Purgatory.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=18">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -185,6 +185,11 @@
         <div class="rsvp__note">
           <p>We’re keeping our celebration intimate and <span class="nowrap">adults-only!</span> Your invitation is exclusively for you and does not extend to a <span class="nowrap">plus-one</span> or children.</p>
           <p>If you have any concerns or require special arrangements, please feel free to contact us directly. Thank you for your understanding!</p>
+          <ul class="contacts" aria-label="Contacts">
+            <li><span class="contacts__name">Maame Ama</span> <a href="tel:+233209796606">020 979 6606</a></li>
+            <li><span class="contacts__name">Delali</span> <a href="tel:+233546240065">054 624 0065</a></li>
+            <li><span class="contacts__name">Anyan</span> <a href="tel:+233262199810">026 219 9810</a></li>
+          </ul>
         </div>
 
         <form class="form" data-endpoint="https://script.google.com/macros/s/AKfycbyvnqFd_2L5zOL89B8jhM4svAh393q3YPsak6VQhXwl2IEAKUWTz6yhEAfFtmbJkb-l/exec" novalidate>
@@ -205,7 +210,7 @@
           </div>
           <div class="field">
             <label for="guest-phone">Phone number</label>
-            <input id="guest-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+            <input id="guest-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
           </div>
           <div class="field">
             <label for="guest-note">A note for the couple</label>
@@ -240,6 +245,6 @@
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
