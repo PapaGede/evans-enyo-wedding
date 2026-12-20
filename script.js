@@ -190,6 +190,10 @@
     else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); drift(index); sync(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
 
+  /* ---------- Photos: no right-click or long-press save menu (a deterrent; nothing shown on a screen is truly locked) ---------- */
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('.photo, .countdown__photo')) e.preventDefault(); });
+  document.querySelectorAll('.photo img, .countdown__photo img').forEach((img) => { img.draggable = false; });
+
   /* ---------- Scroll: the journey thread, the countdown parallax ---------- */
   const body = document.querySelector('[data-thread]');
   const ink = document.querySelector('[data-thread-ink]');
@@ -202,12 +206,15 @@
     const vh = innerHeight;
     if (body && ink) {
       const r = body.getBoundingClientRect();
+      if (r.bottom > -vh && r.top < vh * 2) {
       const p = clamp((vh * 0.6 - r.top) / r.height, 0, 1);
       ink.style.setProperty('--p', p.toFixed(4));
       chapters.forEach((c) => c.classList.toggle('is-lit', c.getBoundingClientRect().top + 16 < vh * 0.6));
+      }
     }
     if (photo && cdSection && !reduce) {
       const r = cdSection.getBoundingClientRect();
+      if (r.top > vh * 1.2 || r.bottom < -vh * 0.2) return; // far off screen: nothing to redraw
       // the photograph grows from a framed card to the full screen as the section arrives
       const g = 1 - clamp(r.top / vh, 0, 1);
       const k = 1 - (1 - g) * (1 - g);
@@ -291,8 +298,8 @@
       seg.toggleAttribute('aria-invalid', !okAtt);
       email && email.toggleAttribute('aria-invalid', !okEmail);
       if (!okName) { name.setAttribute('aria-describedby', help.id); say('Please write your full name, as it appears on your invitation.', true); name.focus(); return; }
-      if (!okEmail) { email.setAttribute('aria-describedby', help.id); say('Please write a valid email address, like name@example.com.', true); email.focus(); return; }
       if (!okAtt) { say('Please choose whether you will be there.', true); form.querySelector('#att-yes').focus(); return; }
+      if (!okEmail) { email.setAttribute('aria-describedby', help.id); say('Please write a valid email address, like name@example.com.', true); email.focus(); return; }
       if (!form.dataset.endpoint) { say('Nothing was sent: this form is not connected yet.', true); return; }
       btn.setAttribute('aria-busy', 'true'); btn.disabled = true; say('Sending your reply…');
       // A plain form-encoded POST: Google Apps Script accepts it without a CORS preflight.

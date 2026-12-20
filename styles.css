@@ -7,14 +7,14 @@
 /* Hallmark · waive 2b · two gold tokens, hue 64 to 78, on the deep mauve envelope · the couple asked for gold foil lettering on the envelope like their reference */
 /* Hallmark · waive 47c · a mauve envelope with clip-path flap and pocket and a shaded wax seal · the couple asked for their reference envelope landing that opens into the site */
 /* Hallmark · note 30a · the four journey emoji stay: the couple chose them (a wave, the two of them, the birthday cake, infinity). The lint reports them as FAIL by design; this is the accepted exception */
-@import url("./tokens.css?v=10");
+@import url("./tokens.css?v=15");
 @import url("./base.css");
 
 /* ---------- Page ---------- */
 html { scroll-behavior: smooth; }
 body { font-weight: 300; letter-spacing: 0.005em; }
 /* a faint paper grain on the white and blush grounds only, never over the photographs */
-body, .rsvp, .rsvp__card, .letter { background-image: var(--texture-paper); background-size: 240px 240px; }
+body, .rsvp, .rsvp__card, .letter { background-image: var(--texture-paper); background-size: 200px 200px; }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
 .skip:focus-visible { top: var(--space-md); }
 
@@ -72,6 +72,8 @@ body, .rsvp, .rsvp__card, .letter { background-image: var(--texture-paper); back
 .carousel__slide { flex: 0 0 100%; height: 100%; overflow: hidden; }
 .carousel__slide .photo { width: 100%; height: 100%; }
 .carousel__slide img { user-select: none; -webkit-user-drag: none; will-change: transform; }
+/* photos: no long-press save sheet on phones, no drag-out; clicks pass to the frame */
+.photo img, .countdown__photo img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .carousel__controls { display: flex; align-items: center; gap: var(--space-sm); }
 .carousel__bars { display: flex; gap: var(--space-2xs); }
 .carousel__bars button { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
