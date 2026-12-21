@@ -169,6 +169,8 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 
 .rsvp__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
 .rsvp__card { grid-column: 1 / span 5; padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent), 0 20px 50px color-mix(in oklab, var(--color-ink) 7%, transparent); }
+.rsvp__by { margin-top: var(--space-sm); font-size: var(--text-lead); color: var(--color-ink-2); }
+.rsvp__by time { color: var(--color-ink); }
 .rsvp__note { margin-top: var(--space-lg); display: grid; gap: var(--space-sm); max-width: 46ch; }
 .rsvp__note p { font-size: 1.0625rem; font-weight: 400; line-height: 1.65; color: var(--color-ink); }
 .contacts { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-xs); }
