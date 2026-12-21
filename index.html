@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Purgatory.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -203,7 +203,7 @@
           <p>If you have any concerns or require special arrangements, please feel free to contact us directly. Thank you for your understanding!</p>
         </div>
 
-        <form class="form" data-endpoint="https://script.google.com/macros/s/AKfycbyvnqFd_2L5zOL89B8jhM4svAh393q3YPsak6VQhXwl2IEAKUWTz6yhEAfFtmbJkb-l/exec" novalidate>
+        <form class="form" data-closes="2027-01-11T00:00:00Z" data-endpoint="https://script.google.com/macros/s/AKfycbyvnqFd_2L5zOL89B8jhM4svAh393q3YPsak6VQhXwl2IEAKUWTz6yhEAfFtmbJkb-l/exec" novalidate>
           <div class="field">
             <label for="guest-name">Your full name</label>
             <input id="guest-name" name="name" type="text" autocomplete="name" required>
@@ -230,6 +230,7 @@
           <button class="btn btn--wide" type="submit">Send my reply</button>
           <p class="form__help" id="form-help" aria-live="polite"></p>
         </form>
+        <p class="rsvp__closed" hidden>Replies closed on Sunday, 10 January 2027. If you still need to reach us, please call one of the numbers below.</p>
         <div class="contacts">
           <p class="contacts__intro">For any clarifications or further details:</p>
           <ul aria-label="Contacts">
@@ -264,6 +265,6 @@
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>

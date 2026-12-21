@@ -283,6 +283,13 @@
 
   /* ---------- RSVP: checks, then sends only when an endpoint is set ---------- */
   document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+    // Replies close at the end of Sunday 10 January 2027, Accra time (GMT)
+    if (form.dataset.closes && Date.now() >= Date.parse(form.dataset.closes)) {
+      form.hidden = true;
+      const by = document.querySelector('.rsvp__by'); if (by) by.hidden = true;
+      const shut = form.parentElement.querySelector('.rsvp__closed'); if (shut) shut.hidden = false;
+      return;
+    }
     const help = form.querySelector('[aria-live]');
     const name = form.querySelector('#guest-name');
     const email = form.querySelector('#guest-email');
