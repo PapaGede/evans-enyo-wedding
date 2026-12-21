@@ -243,7 +243,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 /* ---------- The envelope ---------- */
 @font-face { font-family: 'Purgatory'; src: url('fonts/Purgatory.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 .veil { display: none; }
-.js .veil { display: block; position: fixed; inset: 0; z-index: var(--z-modal); overflow: hidden; perspective: 1800px; background: var(--color-env-in); }
+.js .veil { display: block; position: fixed; inset: 0; z-index: var(--z-modal); overflow: hidden; background: var(--color-env-in); }
 .env__inside { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 40%, var(--color-env-lo), var(--color-env-in)); transition: opacity 700ms var(--ease-soft); }
 
 /* the card inside, white like the site it becomes */
@@ -260,8 +260,8 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
   var(--color-env); }
 
 /* the flap, folding open on its top edge */
-.env__flap { position: absolute; left: 0; right: 0; top: 0; height: 47%; transform-origin: 50% 0; transform-style: preserve-3d; filter: drop-shadow(0 14px 18px color-mix(in oklab, var(--color-env-in) 55%, transparent)); }
-.env__flap-face { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); backface-visibility: hidden; background:
+.env__flap { position: absolute; left: 0; right: 0; top: 0; height: 47%; transform-origin: 50% 0; transform: perspective(1800px) rotateX(0deg); backface-visibility: hidden; filter: drop-shadow(0 14px 18px color-mix(in oklab, var(--color-env-in) 55%, transparent)); }
+.env__flap-face { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); background:
   radial-gradient(70% 90% at 50% 0%, color-mix(in oklab, var(--color-env-hi) 70%, transparent), transparent 70%),
   radial-gradient(40% 60% at 15% 40%, color-mix(in oklab, var(--color-env-lo) 50%, transparent), transparent 70%),
   var(--color-env); }
@@ -304,12 +304,15 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .js .veil.s1 .wax { opacity: 0; transform: translateY(-24px) scale(1.12); transition: transform 460ms var(--ease-in), opacity 380ms var(--ease-soft); }
 .js .veil.s1 .env__names, .js .veil.s1 .env__words > *, .js .veil.s1 .env__hint, .js .veil.s1 .env__tag { animation: env-out 320ms var(--ease-soft) both; }
 @keyframes env-out { from { opacity: 1; } to { opacity: 0; } }
-.js .veil.s2 .env__flap { transform: rotateX(180deg); transition: transform 820ms cubic-bezier(0.65, 0, 0.35, 1); }
+.js .veil.s2 .env__flap { transform: perspective(1800px) rotateX(180deg); transition: transform 820ms cubic-bezier(0.65, 0, 0.35, 1); }
 .js .veil.s3 .letter { transform: translateY(-14svh); transition: transform 760ms var(--ease-out); }
 .js .veil.s4 .env__pocket { transform: translateY(105%); transition: transform 760ms var(--ease-in); }
 .js .veil.s4 .env__inside { opacity: 0; }
 .js .veil.s4 .letter { transform: translateY(-14svh) scale(2.8); opacity: 0; transition: transform 900ms var(--ease-in-out), opacity 700ms var(--ease-soft) 200ms; }
-.js .veil.s4 { background: transparent; transition: background-color 700ms var(--ease-soft); pointer-events: none; }
+.js .veil.s4 { background: transparent; pointer-events: none; }
+.js .veil.is-pressed .env__flap, .js .veil.is-pressed .env__pocket, .js .veil.is-pressed .letter, .js .veil.is-pressed .wax { will-change: transform, opacity; }
+.js .veil.is-pressed .env__inside { will-change: opacity; }
+.js .veil.s1 .env__flap, .js .veil.s1 .env__pocket { filter: none; }
 .veil.is-gone { display: none; }
 
 @media (max-width: 40rem) {

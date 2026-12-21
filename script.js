@@ -187,7 +187,7 @@
     /* the first drift waits for the envelope to open, so it is seen */
     const root = document.documentElement;
     if (root.classList.contains('is-open') || !document.querySelector('[data-veil]')) drift(0);
-    else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); drift(index); sync(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    else new MutationObserver((_, mo) => { if (root.classList.contains('is-open')) { mo.disconnect(); setTimeout(() => { drift(index); sync(); }, 1100); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- Photos: no right-click or long-press save menu (a deterrent; nothing shown on a screen is truly locked) ---------- */
