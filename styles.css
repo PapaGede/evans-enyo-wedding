@@ -7,7 +7,7 @@
 /* Hallmark · waive 2b · two gold tokens, hue 64 to 78, on the deep mauve envelope · the couple asked for gold foil lettering on the envelope like their reference */
 /* Hallmark · waive 47c · a mauve envelope with clip-path flap and pocket and a shaded wax seal · the couple asked for their reference envelope landing that opens into the site */
 /* Hallmark · note 30a · the four journey emoji stay: the couple chose them (a wave, the two of them, the birthday cake, infinity). The lint reports them as FAIL by design; this is the accepted exception */
-@import url("./tokens.css?v=17");
+@import url("./tokens.css?v=18");
 @import url("./base.css");
 
 /* ---------- Page ---------- */
@@ -28,13 +28,13 @@ body, .rsvp, .rsvp__card, .letter { background-image: var(--texture-paper); back
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn[aria-busy="true"] { cursor: progress; }
 .btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
-.btn--quiet:hover { background: var(--color-peach-2); border-color: var(--color-peach); }
+.btn--quiet:hover { background: var(--wed-rose); border-color: var(--wed-rose); }
 .btn--wide { width: 100%; }
 
 .iconbtn, .textbtn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .iconbtn { padding: 0; }
 .iconbtn svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.iconbtn:hover, .textbtn:hover { background: var(--color-peach-2); border-color: var(--color-peach); }
+.iconbtn:hover, .textbtn:hover { background: var(--wed-rose); border-color: var(--wed-rose); }
 .iconbtn:active, .textbtn:active { transform: scale(0.94); transition-duration: 80ms; }
 .iconbtn:focus-visible, .textbtn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .iconbtn:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; }
@@ -49,7 +49,7 @@ body, .rsvp, .rsvp__card, .letter { background-image: var(--texture-paper); back
 .nav__link--reply { background: var(--color-ink); color: var(--color-paper); }
 .nav__link--reply:hover { background: var(--color-ink-2); }
 .nav__mark:focus-visible, .nav__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.nav__link.is-here:not(.nav__link--reply) { background: var(--color-peach-2); }
+.nav__link.is-here:not(.nav__link--reply) { background: var(--wed-rose); }
 
 /* ---------- Hero ---------- */
 .hero { min-height: 100svh; display: grid; align-items: center; padding-block: var(--space-3xl) var(--space-xl); }
@@ -100,7 +100,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .chapter:nth-child(even) .chapter__node { right: auto; left: -21px; }
 .chapter__emoji { font: 400 1.3rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; filter: grayscale(1); opacity: 0.55; transition: filter var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
 .chapter.is-lit .chapter__emoji { filter: none; opacity: 1; }
-.chapter.is-lit .chapter__node { background: var(--color-peach-2); transform: scale(1.1); }
+.chapter.is-lit .chapter__node { background: var(--wed-rose); transform: scale(1.1); }
 /* the emoji come alive as the thread reaches them; scrolling back up and down plays them again */
 .chapter__node::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--color-mauve); opacity: 0; pointer-events: none; }
 .chapter.is-lit .chapter__node::before { animation: node-ripple 1100ms var(--ease-out) 1 both; }
@@ -151,7 +151,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .palette__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .palette__lede { max-width: 54ch; line-height: 1.6; font-size: var(--text-lead); color: var(--color-ink-2); }
 .palette__list { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
-.palette__coda { margin: var(--space-2xl) auto 0; max-width: 40ch; text-align: center; font: 400 var(--text-title)/1.4 var(--font-display); color: var(--color-ink-2); }
+.palette__coda { margin: var(--space-2xl) auto 0; max-width: 54ch; text-align: center; font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); }
 .swatch { display: grid; gap: var(--space-2xs); justify-items: center; text-align: center; outline: none; cursor: default; }
 .swatch__chip { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 120px 120px var(--radius-card) var(--radius-card); background: var(--c); overflow: hidden; margin-bottom: var(--space-sm);
   box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 14px 30px -12px color-mix(in oklab, var(--c) 55%, transparent);
@@ -205,7 +205,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 
 .aside { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: var(--space-2xl); padding-top: var(--space-2xl); }
 .aside__title { font-size: var(--text-section); font-weight: 400; line-height: 1.05; letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.venue-note { display: grid; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-peach-2); }
+.venue-note { display: grid; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--wed-rose); }
 .venue-note .aside__title { font-size: var(--text-xl); }
 .venue-note p { font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink); }
 .faq { display: grid; gap: var(--space-md); }
