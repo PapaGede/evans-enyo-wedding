@@ -281,6 +281,16 @@
     tick();
   }
 
+  /* ---------- Hashtag: tap to copy ---------- */
+  document.querySelectorAll('[data-copy]').forEach((b) => {
+    const hint = b.parentElement.querySelector('.tag__hint');
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); if (hint) hint.textContent = 'Copied. See you there!'; }
+      catch { if (hint) hint.textContent = 'Use ' + b.dataset.copy + ' on your posts'; }
+      clearTimeout(b._t); b._t = setTimeout(() => { if (hint) hint.textContent = 'Tap to copy'; }, 2600);
+    });
+  });
+
   /* ---------- RSVP: checks, then sends only when an endpoint is set ---------- */
   document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     // Replies close at the end of Sunday 10 January 2027, Accra time (GMT)
