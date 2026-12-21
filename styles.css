@@ -207,7 +207,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .aside__title { font-size: var(--text-section); font-weight: 400; line-height: 1.05; letter-spacing: var(--tracking-display); color: var(--color-ink); }
 .venue-note { display: grid; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-peach-2); }
 .venue-note .aside__title { font-size: var(--text-xl); }
-.venue-note p { max-width: 46ch; font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink); }
+.venue-note p { font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink); }
 .faq { display: grid; gap: var(--space-md); }
 .faq__lede { max-width: 46ch; font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink-2); }
 .faq__list { margin-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
