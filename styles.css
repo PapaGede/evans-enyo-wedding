@@ -7,7 +7,7 @@
 /* Hallmark · waive 2b · two gold tokens, hue 64 to 78, on the deep mauve envelope · the couple asked for gold foil lettering on the envelope like their reference */
 /* Hallmark · waive 47c · a mauve envelope with clip-path flap and pocket and a shaded wax seal · the couple asked for their reference envelope landing that opens into the site */
 /* Hallmark · note 30a · the four journey emoji stay: the couple chose them (a wave, the two of them, the birthday cake, infinity). The lint reports them as FAIL by design; this is the accepted exception */
-@import url("./tokens.css?v=16");
+@import url("./tokens.css?v=17");
 @import url("./base.css");
 
 /* ---------- Page ---------- */
@@ -146,6 +146,27 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 
 /* ---------- RSVP and the church ---------- */
 .rsvp { padding-block: var(--section-gap) var(--section-gap); background: var(--color-paper-2); }
+/* ---------- The wedding colours: three fabric-like chips; hover lifts the chip and sweeps a satin sheen (transform only) ---------- */
+.palette { padding-block: var(--section-gap-s); }
+.palette__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.palette__lede { max-width: 32ch; font-size: var(--text-lead); color: var(--color-ink-2); }
+.palette__list { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.swatch { display: grid; gap: var(--space-2xs); justify-items: center; text-align: center; outline: none; cursor: default; }
+.swatch__chip { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 120px 120px var(--radius-card) var(--radius-card); background: var(--c); overflow: hidden; margin-bottom: var(--space-sm);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 14px 30px -12px color-mix(in oklab, var(--c) 55%, transparent);
+  transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.swatch--light .swatch__chip { outline: 1px solid var(--color-rule); outline-offset: -1px; }
+.swatch__chip::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 38%, var(--sheen) 50%, transparent 62%); transform: translateX(-70%); transition: transform 900ms var(--ease-soft); }
+.swatch__name { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.1; color: var(--color-ink); }
+.swatch__hex { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) {
+  .swatch:hover .swatch__chip { transform: translateY(-8px); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 26px 40px -14px color-mix(in oklab, var(--c) 70%, transparent); }
+  .swatch:hover .swatch__chip::after { transform: translateX(70%); }
+}
+.swatch:focus-visible .swatch__chip { transform: translateY(-8px); outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (max-width: 560px) { .palette__list { gap: var(--space-sm); } .swatch__chip { border-radius: 80px 80px 16px 16px; } .swatch__name { font-size: var(--text-md); } .swatch__hex { font-size: var(--text-xs); } }
+@media (prefers-reduced-motion: reduce) { .swatch__chip, .swatch__chip::after { transition: none; } .swatch:hover .swatch__chip { transform: none; } }
+
 .rsvp__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
 .rsvp__card { grid-column: 1 / span 5; padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent), 0 20px 50px color-mix(in oklab, var(--color-ink) 7%, transparent); }
 .rsvp__note { margin-top: var(--space-lg); display: grid; gap: var(--space-sm); max-width: 46ch; }
