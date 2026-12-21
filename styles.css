@@ -139,7 +139,7 @@ html:not(.js) .carousel__slide { scroll-snap-align: start; }
 .clock__unit { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); padding-inline: var(--space-xl); border-left: 1px solid color-mix(in oklab, var(--color-peach) 70%, transparent); }
 .clock__unit:first-child { border-left: 0; }
 .clock__num { display: flex; font: 400 var(--text-count)/1 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.clock__num .d { position: relative; display: inline-block; width: 0.56em; height: 1.08em; overflow: hidden; text-align: center; }
+.clock__num .d { position: relative; display: inline-block; width: 0.6em; height: 1.08em; text-align: center; clip-path: inset(0 -0.3em -0.15em -0.3em); } /* Italiana's figures are wider and dip below the line: clip only far outside the box */
 .clock__num .d > span { position: absolute; inset: 0; display: block; }
 .clock__label { font-size: var(--text-sm); color: var(--color-peach-2); }
 .countdown__date { font-size: var(--text-lead); color: var(--color-on-photo); }
